@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap');
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: linear-gradient(to right, #ffe0f0, #ffeaf5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px;
+  margin: 0;
+}
+
+.title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  color: #d63384;
+  margin-bottom: 30px;
+}
+
+.book {
+  position: relative;
+  width: 640px;
+  height: 420px;
+  perspective: 2000px;
+  margin-bottom: 30px;
+}
+
+.sheet {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+}
+
+.page {
+  width: 50%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  background: #fff0f6;
+  box-shadow: 0 0 10px rgba(214, 51, 132, 0.2);
+  box-sizing: border-box;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.page.left {
+  left: 0;
+  border-right: 1px solid #ffb6c1;
+  transform-origin: left;
+  border-radius: 10px 0 0 10px;
+}
+
+.page.right {
+  right: 0;
+  border-left: 1px solid #ffb6c1;
+  transform-origin: right;
+  border-radius: 0 10px 10px 0;
+}
+
+.page h2 {
+  color: #c2185b;
+}
+
+.page p {
+  font-size: 16px;
+  color: #6d214f;
+}
+.page img:not(.gif-img) {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid #f78fb3;
+  box-shadow: 0 2px 8px rgba(255, 192, 203, 0.3);
+  display: block;
+   background-color: #ffe0f0; /* màu nền hồng nhẹ xung quanh ảnh */
+  padding: 6px; /* tạo khoảng cách để màu nền hiển thị rõ */
+}
+.gif-img {
+  width: 80px;
+  max-height: 580px;
+  display: block;
+  margin: 10px auto;
+ 
+}
+.page video {
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.3);
+  display: block;
+  background-color: #ffe0f0;
+  padding: 6px;
+}
+
+.sheet.flipped {
+  transform: rotateY(-180deg);
+  z-index: 0 !important;
+}
+
+.sheet:nth-child(1) { z-index: 3; }
+.sheet:nth-child(2) { z-index: 2; }
+.sheet:nth-child(3) { z-index: 1; }
+
+.controls {
+  display: flex;
+  gap: 15px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #f78fb3;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #e667af;
+}
+button:disabled {
+  background-color: #f3c6d3;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
